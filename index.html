@@ -5,105 +5,716 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>Ten Sports HD</title>
 <meta name="theme-color" content="#0a0a0f">
-<link rel="manifest" href="#" id="manifest-link">
 <style>
-  /* ===== TOKENS ===== */
-  :root {
-    --bg: #0a0a0f;
-    --bg2: #13131a;
-    --bg3: #1c1c26;
-    --card: #1a1a24;
-    --border: #2a2a3a;
-    --accent: #e63946;
-    --accent2: #ff6b6b;
-    --gold: #ffd60a;
-    --text: #f0f0f5;
-    --text2: #a0a0b8;
-    --live: #00d084;
-    --radius: 14px;
-    --font: 'Segoe UI', system-ui, sans-serif;
-  }
-  * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
-  html,body { background:var(--bg); color:var(--text); font-family:var(--font); min-height:100vh; overflow-x:hidden; }
+:root {
+  --bg:#0a0a0f; --bg2:#13131a; --bg3:#1c1c26; --card:#1a1a24;
+  --border:#2a2a3a; --accent:#e63946; --gold:#ffd60a;
+  --text:#f0f0f5; --text2:#a0a0b8; --live:#00d084;
+  --radius:14px; --font:'Segoe UI',system-ui,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{background:var(--bg);color:var(--text);font-family:var(--font);min-height:100vh;overflow-x:hidden}
 
-  /* ===== TOP BAR ===== */
-  .topbar {
-    position:sticky; top:0; z-index:100;
-    background:linear-gradient(135deg,#0d0d1a,#1a0a1a);
-    border-bottom:1px solid var(--border);
-    padding:10px 16px;
-    display:flex; align-items:center; justify-content:space-between;
-    backdrop-filter:blur(20px);
-  }
-  .logo-wrap { display:flex; align-items:center; gap:10px; }
-  .logo-icon {
-    width:38px; height:38px; border-radius:10px;
-    background:linear-gradient(135deg,var(--accent),#c1121f);
-    display:flex; align-items:center; justify-content:center;
-    font-size:18px; font-weight:900; color:#fff;
-    box-shadow:0 0 16px rgba(230,57,70,0.5);
-  }
-  .logo-text { font-size:17px; font-weight:800; letter-spacing:-0.3px; }
-  .logo-text span { color:var(--accent); }
-  .logo-hd {
-    background:var(--accent); color:#fff;
-    font-size:9px; font-weight:900; padding:2px 5px; border-radius:4px;
-    letter-spacing:1px; margin-left:4px; vertical-align:top; margin-top:2px; display:inline-block;
-  }
-  .topbar-right { display:flex; gap:10px; align-items:center; }
-  .icon-btn {
-    width:36px; height:36px; border-radius:10px;
-    background:var(--bg3); border:1px solid var(--border);
-    display:flex; align-items:center; justify-content:center;
-    cursor:pointer; font-size:16px; transition:all 0.2s;
-  }
-  .icon-btn:active { transform:scale(0.92); background:var(--accent); }
+/* SPLASH */
+#splash{position:fixed;inset:0;z-index:9999;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center}
+#splashVideo{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.splash-overlay{position:absolute;inset:0;background:rgba(0,0,0,0.5);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px}
+.splash-logo{width:90px;height:90px;border-radius:22px;background:linear-gradient(135deg,var(--accent),#c1121f);display:flex;align-items:center;justify-content:center;font-size:42px;font-weight:900;color:#fff;box-shadow:0 0 40px rgba(230,57,70,0.6)}
+.splash-title{font-size:28px;font-weight:900;color:#fff;letter-spacing:-0.5px}
+.splash-title span{color:var(--accent)}
+.splash-sub{font-size:13px;color:rgba(255,255,255,0.6)}
+.splash-skip{position:absolute;top:20px;right:20px;background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.3);color:#fff;font-size:12px;font-weight:700;padding:6px 14px;border-radius:20px;cursor:pointer;backdrop-filter:blur(10px)}
+.splash-ad{position:absolute;bottom:40px;left:16px;right:16px;background:rgba(0,0,0,0.8);border:1px solid var(--border);border-radius:12px;padding:12px;min-height:70px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px}
+.splash-timer{font-size:11px;color:var(--text2)}
+.ad-label{background:var(--gold);color:#000;font-size:9px;font-weight:800;padding:2px 5px;border-radius:4px}
 
-  /* ===== ADS BANNER ===== */
-  .ad-banner {
-    background:linear-gradient(90deg,#1a0a1a,#0a1a2a,#1a0a1a);
-    border-bottom:1px solid var(--border);
-    padding:8px 16px;
-    display:flex; align-items:center; justify-content:center; gap:8px;
-    font-size:12px; color:var(--text2); min-height:52px;
+/* TOPBAR */
+.topbar{position:sticky;top:0;z-index:100;background:linear-gradient(135deg,#0d0d1a,#1a0a1a);border-bottom:1px solid var(--border);padding:10px 16px;display:flex;align-items:center;justify-content:space-between;backdrop-filter:blur(20px)}
+.logo-wrap{display:flex;align-items:center;gap:10px}
+.logo-icon{width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#c1121f);display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:900;color:#fff;box-shadow:0 0 16px rgba(230,57,70,0.5)}
+.logo-text{font-size:17px;font-weight:800;letter-spacing:-0.3px}
+.logo-text span{color:var(--accent)}
+.logo-hd{background:var(--accent);color:#fff;font-size:9px;font-weight:900;padding:2px 5px;border-radius:4px;letter-spacing:1px;margin-left:4px;vertical-align:top;margin-top:2px;display:inline-block}
+.topbar-right{display:flex;gap:10px;align-items:center}
+.icon-btn{width:36px;height:36px;border-radius:10px;background:var(--bg3);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:16px;transition:all 0.2s}
+.icon-btn:active{transform:scale(0.92);background:var(--accent)}
+
+/* ADSTERRA BANNER */
+.ad-strip{background:var(--bg2);border-bottom:1px solid var(--border);padding:6px 16px;display:flex;align-items:center;justify-content:center;min-height:60px;overflow:hidden}
+
+/* TICKER */
+.ticker-wrap{background:var(--accent);padding:6px 0;overflow:hidden;display:flex;align-items:center}
+.ticker-label{background:#c1121f;color:#fff;font-size:10px;font-weight:800;padding:2px 10px;white-space:nowrap;letter-spacing:1px}
+.ticker-text{white-space:nowrap;animation:ticker 25s linear infinite;font-size:11px;font-weight:600;color:#fff;padding-left:20px}
+@keyframes ticker{0%{transform:translateX(100vw)}100%{transform:translateX(-100%)}}
+
+/* CONTENT */
+.content{padding:12px 16px;padding-bottom:90px}
+
+/* SECTION */
+.sec-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;margin-top:14px}
+.sec-title{font-size:15px;font-weight:700;display:flex;align-items:center;gap:8px}
+.sec-title::before{content:'';width:3px;height:16px;background:var(--accent);border-radius:2px;display:block}
+
+/* MAIN BUTTONS - 2 COLUMN BIG */
+.main-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:12px}
+.main-btn{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:22px 16px;display:flex;flex-direction:column;align-items:center;gap:10px;cursor:pointer;transition:all 0.2s;position:relative;overflow:hidden;min-height:110px}
+.main-btn::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--accent),transparent)}
+.main-btn:active{transform:scale(0.96);border-color:var(--accent);background:rgba(230,57,70,0.1)}
+.main-btn .btn-icon{font-size:34px}
+.main-btn .btn-label{font-size:13px;font-weight:800;text-align:center;color:var(--text);line-height:1.3}
+.main-btn .live-dot{position:absolute;top:10px;right:10px;width:8px;height:8px;border-radius:50%;background:var(--live);box-shadow:0 0 6px var(--live);animation:pulse 1.5s infinite}
+.main-btn .sub-count{font-size:10px;color:var(--accent);font-weight:700}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.4}}
+
+/* SUB PANEL */
+.sub-panel{display:none;background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);margin-top:8px;padding:14px;animation:slideDown 0.25s ease;grid-column:1/-1}
+.sub-panel.open{display:block}
+@keyframes slideDown{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:translateY(0)}}
+.sub-panel-title{font-size:13px;font-weight:800;margin-bottom:12px;color:var(--text2);display:flex;align-items:center;gap:8px}
+.sub-buttons{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.sub-btn{background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:12px 10px;display:flex;align-items:center;gap:10px;cursor:pointer;transition:all 0.2s}
+.sub-btn:active{border-color:var(--accent);background:rgba(230,57,70,0.08)}
+.sub-btn-icon{font-size:22px;flex-shrink:0}
+.sub-btn-info{flex:1;min-width:0}
+.sub-btn-name{font-size:12px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sub-btn-desc{font-size:10px;color:var(--text2);margin-top:2px}
+.sub-live{background:var(--live);color:#000;font-size:8px;font-weight:800;padding:2px 5px;border-radius:4px;flex-shrink:0}
+.sub-hd{background:rgba(255,214,10,0.15);color:var(--gold);font-size:8px;font-weight:800;padding:2px 5px;border-radius:4px;border:1px solid var(--gold);flex-shrink:0}
+
+/* AD MID STRIP */
+.ad-mid{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;margin:14px 0;min-height:90px;display:flex;align-items:center;justify-content:center}
+
+/* PLAYER MODAL */
+.player-modal{display:none;position:fixed;inset:0;z-index:1000;background:#000;flex-direction:column}
+.player-modal.open{display:flex}
+.player-topbar{position:absolute;top:0;left:0;right:0;z-index:10;padding:14px 16px;display:flex;align-items:center;gap:12px;background:linear-gradient(to bottom,rgba(0,0,0,0.95),transparent)}
+.player-back{width:38px;height:38px;border-radius:10px;background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.2);color:#fff;font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(10px)}
+.player-title{font-size:14px;font-weight:800;flex:1}
+.player-quality{font-size:10px;color:var(--gold);font-weight:800;background:rgba(255,214,10,0.15);padding:4px 10px;border-radius:6px;border:1px solid var(--gold)}
+#videoEl{width:100%;flex:1;background:#000;object-fit:contain}
+.player-bottom{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(to top,rgba(0,0,0,0.98),transparent);padding:16px}
+.player-ad-bar{background:rgba(0,0,0,0.9);border:1px solid var(--border);border-radius:10px;padding:8px 12px;display:flex;align-items:center;gap:10px;margin-bottom:12px;min-height:60px}
+.player-ad-bar iframe,.player-ad-bar ins{flex:1}
+.player-ad-close{width:24px;height:24px;background:var(--bg3);border-radius:50%;border:none;color:var(--text2);font-size:13px;cursor:pointer;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+.ctrl-row{display:flex;align-items:center;gap:14px}
+.ctrl-btn{background:none;border:none;color:#fff;font-size:24px;cursor:pointer;padding:4px}
+.ctrl-time{font-size:11px;color:rgba(255,255,255,0.7);flex:1}
+.loading-overlay{position:absolute;inset:0;background:rgba(0,0,0,0.8);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;z-index:5}
+.loading-overlay.hidden{display:none}
+.spinner{width:48px;height:48px;border:3px solid rgba(255,255,255,0.1);border-top-color:var(--accent);border-radius:50%;animation:spin 0.8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.loading-text{font-size:13px;color:rgba(255,255,255,0.7)}
+
+/* INTERSTITIAL AD */
+#interstitialAd{display:none;position:fixed;inset:0;z-index:2000;background:rgba(0,0,0,0.95);align-items:center;justify-content:center;flex-direction:column}
+#interstitialAd.open{display:flex}
+.interstital-inner{background:var(--bg2);border:1px solid var(--border);border-radius:16px;padding:20px;width:90%;max-width:360px;text-align:center}
+.interstital-timer{font-size:12px;color:var(--text2);margin-bottom:10px}
+.interstital-close{margin-top:14px;width:100%;padding:12px;border-radius:10px;background:var(--accent);border:none;color:#fff;font-size:14px;font-weight:700;cursor:pointer}
+
+/* BOTTOM NAV */
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;z-index:99;background:var(--bg2);border-top:1px solid var(--border);display:flex;padding:8px 0 env(safe-area-inset-bottom,8px)}
+.bnav-item{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px;cursor:pointer;color:var(--text2)}
+.bnav-item.active{color:var(--accent)}
+.bnav-icon{font-size:20px}
+.bnav-label{font-size:9px;font-weight:600}
+
+/* DRAWER */
+.drawer-overlay{display:none;position:fixed;inset:0;z-index:200;background:rgba(0,0,0,0.7);backdrop-filter:blur(4px)}
+.drawer-overlay.open{display:block}
+.drawer{position:fixed;top:0;right:-290px;bottom:0;width:290px;z-index:201;background:var(--bg2);border-left:1px solid var(--border);transition:right 0.3s ease;overflow-y:auto;padding-bottom:40px}
+.drawer.open{right:0}
+.drawer-head{padding:20px 16px 16px;background:linear-gradient(135deg,#1a0a1a,#0a1a2a);border-bottom:1px solid var(--border);display:flex;align-items:center;gap:12px}
+.drawer-logo{width:44px;height:44px;border-radius:12px;background:var(--accent);display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:900;color:#fff}
+.drawer-app{font-size:15px;font-weight:800}
+.drawer-ver{font-size:10px;color:var(--text2)}
+.drawer-close{margin-left:auto;width:32px;height:32px;border-radius:8px;background:var(--bg3);border:1px solid var(--border);color:var(--text);font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.drawer-section{padding:12px 16px 4px;font-size:10px;font-weight:800;color:var(--text2);letter-spacing:1px;text-transform:uppercase}
+.drawer-item{display:flex;align-items:center;gap:12px;padding:14px 16px;cursor:pointer;border-bottom:1px solid rgba(42,42,58,0.5);transition:background 0.2s;font-size:13px;font-weight:600}
+.drawer-item:active{background:var(--bg3)}
+.drawer-item .d-icon{font-size:18px;width:24px;text-align:center}
+.drawer-item .d-arrow{margin-left:auto;color:var(--text2);font-size:11px}
+
+/* MODALS */
+.modal-overlay{display:none;position:fixed;inset:0;z-index:300;background:rgba(0,0,0,0.8);backdrop-filter:blur(6px);align-items:flex-end}
+.modal-overlay.open{display:flex}
+.modal-sheet{width:100%;background:var(--bg2);border-radius:20px 20px 0 0;border-top:1px solid var(--border);padding:20px 20px 40px;max-height:80vh;overflow-y:auto;animation:slideUp 0.3s ease}
+@keyframes slideUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
+.modal-handle{width:36px;height:4px;background:var(--border);border-radius:2px;margin:0 auto 16px}
+.modal-title{font-size:17px;font-weight:800;margin-bottom:16px}
+.modal-close-btn{width:100%;padding:13px;border-radius:var(--radius);background:var(--accent);border:none;color:#fff;font-size:14px;font-weight:700;cursor:pointer;margin-top:14px}
+
+/* TOGGLE */
+.toggle-switch{position:relative;width:44px;height:24px;margin-left:auto}
+.toggle-switch input{display:none}
+.toggle-track{position:absolute;inset:0;border-radius:12px;background:var(--bg3);border:1px solid var(--border);cursor:pointer;transition:background 0.2s}
+.toggle-track::after{content:'';position:absolute;width:18px;height:18px;border-radius:50%;background:#fff;top:2px;left:2px;transition:transform 0.2s}
+.toggle-switch input:checked+.toggle-track{background:var(--accent);border-color:var(--accent)}
+.toggle-switch input:checked+.toggle-track::after{transform:translateX(20px)}
+
+/* SEARCH */
+.search-bar{display:flex;align-items:center;gap:10px;background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius);padding:10px 14px;margin-bottom:14px}
+.search-bar input{flex:1;background:none;border:none;color:var(--text);font-size:13px;outline:none;font-family:var(--font)}
+.search-bar input::placeholder{color:var(--text2)}
+
+/* TOAST */
+.toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:10px 16px;font-size:12px;font-weight:600;opacity:0;transition:all 0.3s;z-index:500;white-space:nowrap;pointer-events:none}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* NO DATA */
+.no-data{text-align:center;padding:30px 16px;color:var(--text2);font-size:13px}
+</style>
+</head>
+<body>
+
+<!-- SPLASH SCREEN -->
+<div id="splash">
+  <div class="splash-overlay">
+    <div class="splash-logo">T</div>
+    <div class="splash-title"><span>Ten</span> Sports <span>HD</span></div>
+    <div class="splash-sub">Live Sports Streaming</div>
+    <button class="splash-skip" id="splashSkip" onclick="closeSplash()">Skip ›</button>
+    <div class="splash-ad">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px">
+        <span class="ad-label">AD</span>
+        <span class="splash-timer" id="splashTimer">Closes in 5s</span>
+      </div>
+      <!-- ADSTERRA BANNER IN SPLASH -->
+      <script type='text/javascript' src='https://lasereither.com/06c017ee09f3e6933aa182141d875bc2/invoke.js'></script>
+    </div>
+  </div>
+</div>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="logo-wrap">
+    <div class="logo-icon">T</div>
+    <div>
+      <div class="logo-text"><span>Ten</span> Sports<span class="logo-hd">HD</span></div>
+    </div>
+  </div>
+  <div class="topbar-right">
+    <div class="icon-btn" onclick="openSearch()">🔍</div>
+    <div class="icon-btn" onclick="openModal('notifModal')">🔔</div>
+    <div class="icon-btn" onclick="openDrawer()">☰</div>
+  </div>
+</div>
+
+<!-- ADSTERRA TOP BANNER -->
+<div class="ad-strip" id="adTop">
+  <script type='text/javascript'>
+    atOptions = {'key':'06c017ee09f3e6933aa182141d875bc2','format':'iframe','height':60,'width':468,'params':{}};
+  </script>
+  <script type='text/javascript' src='https://lasereither.com/06c017ee09f3e6933aa182141d875bc2/invoke.js'></script>
+</div>
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <span class="ticker-label">🔴 LIVE</span>
+  <div class="ticker-text" id="tickerText">Ten Sports HD • Watch Live Cricket, Football & More in HD Quality</div>
+</div>
+
+<!-- SEARCH BAR -->
+<div id="searchBarWrap" style="display:none;padding:10px 16px 0">
+  <div class="search-bar">
+    <span>🔍</span>
+    <input type="text" id="searchInput" placeholder="Search channels..." oninput="filterSearch()">
+    <span style="cursor:pointer;color:var(--text2)" onclick="closeSearch()">✕</span>
+  </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="content">
+
+  <div class="sec-header">
+    <div class="sec-title">Categories</div>
+  </div>
+
+  <!-- MAIN BUTTONS 2 COLUMN -->
+  <div class="main-grid" id="mainGrid">
+    <!-- Populated from Firebase -->
+    <div class="main-btn" style="opacity:0.4"><div class="btn-icon">⏳</div><div class="btn-label">Loading...</div></div>
+    <div class="main-btn" style="opacity:0.4"><div class="btn-icon">⏳</div><div class="btn-label">Loading...</div></div>
+  </div>
+
+  <!-- SUB PANEL -->
+  <div class="sub-panel" id="subPanel">
+    <div class="sub-panel-title" id="subPanelTitle">Channels</div>
+    <div class="sub-buttons" id="subButtons"></div>
+  </div>
+
+  <!-- AD MID -->
+  <div class="ad-mid" id="adMid">
+    <script type='text/javascript'>
+      atOptions = {'key':'06c017ee09f3e6933aa182141d875bc2','format':'iframe','height':90,'width':728,'params':{}};
+    </script>
+    <script type='text/javascript' src='https://lasereither.com/06c017ee09f3e6933aa182141d875bc2/invoke.js'></script>
+  </div>
+
+</div>
+
+<!-- BOTTOM NAV -->
+<div class="bottom-nav">
+  <div class="bnav-item active" id="bn-home" onclick="setBottomNav('home')">
+    <div class="bnav-icon">🏠</div><div class="bnav-label">Home</div>
+  </div>
+  <div class="bnav-item" id="bn-live" onclick="setBottomNav('live');showToast('🔴 Live channels')">
+    <div class="bnav-icon">🔴</div><div class="bnav-label">Live</div>
+  </div>
+  <div class="bnav-item" id="bn-search" onclick="openSearch();setBottomNav('search')">
+    <div class="bnav-icon">🔍</div><div class="bnav-label">Search</div>
+  </div>
+  <div class="bnav-item" id="bn-menu" onclick="openDrawer()">
+    <div class="bnav-icon">☰</div><div class="bnav-label">Menu</div>
+  </div>
+</div>
+
+<!-- PLAYER MODAL -->
+<div class="player-modal" id="playerModal">
+  <video id="videoEl" playsinline autoplay></video>
+  <div class="loading-overlay" id="loadingOverlay">
+    <div class="spinner"></div>
+    <div class="loading-text">Loading Stream...</div>
+  </div>
+  <div class="player-topbar">
+    <button class="player-back" onclick="closePlayer()">←</button>
+    <div class="player-title" id="playerTitle">Live Stream</div>
+    <div class="player-quality" id="playerQuality">HD</div>
+  </div>
+  <div class="player-bottom">
+    <div class="player-ad-bar" id="playerAdBar">
+      <span class="ad-label">AD</span>
+      <span style="font-size:11px;color:var(--text2);flex:1">Advertisement</span>
+      <button class="player-ad-close" onclick="document.getElementById('playerAdBar').style.display='none'">✕</button>
+    </div>
+    <div class="ctrl-row">
+      <button class="ctrl-btn" id="playPauseBtn" onclick="togglePlay()">⏸</button>
+      <span class="ctrl-time" id="playerChName"></span>
+      <button class="ctrl-btn" onclick="toggleFullscreen()">⛶</button>
+    </div>
+  </div>
+</div>
+
+<!-- INTERSTITIAL AD -->
+<div id="interstitialAd">
+  <div class="interstital-inner">
+    <div class="interstital-timer" id="interTimer">Please wait 5 seconds...</div>
+    <div style="min-height:100px;display:flex;align-items:center;justify-content:center">
+      <script type='text/javascript'>
+        atOptions = {'key':'06c017ee09f3e6933aa182141d875bc2','format':'iframe','height':90,'width':320,'params':{}};
+      </script>
+      <script type='text/javascript' src='https://lasereither.com/06c017ee09f3e6933aa182141d875bc2/invoke.js'></script>
+    </div>
+    <button class="interstital-close" id="interClose" onclick="closeInterstitial()" disabled style="opacity:0.5">Wait 5s...</button>
+  </div>
+</div>
+
+<!-- DRAWER -->
+<div class="drawer-overlay" id="drawerOverlay" onclick="closeDrawer()"></div>
+<div class="drawer" id="drawer">
+  <div class="drawer-head">
+    <div class="drawer-logo">T</div>
+    <div><div class="drawer-app">Ten Sports HD</div><div class="drawer-ver">Version 2.0 • Live</div></div>
+    <button class="drawer-close" onclick="closeDrawer()">✕</button>
+  </div>
+  <div class="drawer-section">General</div>
+  <div class="drawer-item" onclick="openModal('privacyModal')"><span class="d-icon">🔒</span>Privacy Policy<span class="d-arrow">›</span></div>
+  <div class="drawer-item" onclick="openModal('contactModal')"><span class="d-icon">📧</span>Contact Us<span class="d-arrow">›</span></div>
+  <div class="drawer-item" onclick="shareApp()"><span class="d-icon">📤</span>Share App<span class="d-arrow">›</span></div>
+  <div class="drawer-item" onclick="openModal('aboutModal')"><span class="d-icon">ℹ️</span>About App<span class="d-arrow">›</span></div>
+  <div class="drawer-section">Settings</div>
+  <div class="drawer-item"><span class="d-icon">🔔</span>Notifications<label class="toggle-switch"><input type="checkbox" id="notifToggle" checked onchange="showToast(this.checked?'🔔 ON':'🔕 OFF')"><div class="toggle-track"></div></label></div>
+  <div class="drawer-item" onclick="openModal('qualityModal')"><span class="d-icon">⚙️</span>Stream Quality<span class="d-arrow">›</span></div>
+  <div class="drawer-section">More</div>
+  <div class="drawer-item" onclick="rateApp()"><span class="d-icon">⭐</span>Rate App<span class="d-arrow">›</span></div>
+  <div class="drawer-item" onclick="exitApp()"><span class="d-icon">🚪</span>Exit<span class="d-arrow">›</span></div>
+</div>
+
+<!-- MODALS -->
+<div class="modal-overlay" id="privacyModal" onclick="closeModalBg(this)">
+  <div class="modal-sheet" onclick="event.stopPropagation()">
+    <div class="modal-handle"></div>
+    <div class="modal-title">🔒 Privacy Policy</div>
+    <p style="font-size:13px;color:var(--text2);line-height:1.8">Ten Sports HD does not collect personal data. All stream links are managed via Firebase. Third-party ads may collect anonymized data. By using this app you agree to our terms.</p>
+    <button class="modal-close-btn" onclick="closeModal('privacyModal')">Close</button>
+  </div>
+</div>
+<div class="modal-overlay" id="contactModal" onclick="closeModalBg(this)">
+  <div class="modal-sheet" onclick="event.stopPropagation()">
+    <div class="modal-handle"></div>
+    <div class="modal-title">📧 Contact Us</div>
+    <div style="background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:14px;font-size:13px">📧 sultanprince025@gmail.com</div>
+    <p style="font-size:11px;color:var(--text2);margin-top:10px">Response within 24 hours.</p>
+    <button class="modal-close-btn" onclick="closeModal('contactModal')">Close</button>
+  </div>
+</div>
+<div class="modal-overlay" id="aboutModal" onclick="closeModalBg(this)">
+  <div class="modal-sheet" onclick="event.stopPropagation()">
+    <div class="modal-handle"></div>
+    <div class="modal-title">ℹ️ About</div>
+    <div style="background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:14px;font-size:12px;color:var(--text2);line-height:1.8">📱 Version: 2.0.0<br>⚡ Firebase Powered<br>📺 HLS/M3U8/MP4 Support<br>🔴 Live Sports HD</div>
+    <button class="modal-close-btn" onclick="closeModal('aboutModal')">Close</button>
+  </div>
+</div>
+<div class="modal-overlay" id="notifModal" onclick="closeModalBg(this)">
+  <div class="modal-sheet" onclick="event.stopPropagation()">
+    <div class="modal-handle"></div>
+    <div class="modal-title">🔔 Notifications</div>
+    <div class="drawer-item" style="border:1px solid var(--border);border-radius:10px;margin-bottom:8px">Live Match Alerts<label class="toggle-switch"><input type="checkbox" checked><div class="toggle-track"></div></label></div>
+    <div class="drawer-item" style="border:1px solid var(--border);border-radius:10px;margin-bottom:8px">New Channels<label class="toggle-switch"><input type="checkbox" checked><div class="toggle-track"></div></label></div>
+    <div class="drawer-item" style="border:1px solid var(--border);border-radius:10px">Upcoming Events<label class="toggle-switch"><input type="checkbox"><div class="toggle-track"></div></label></div>
+    <button class="modal-close-btn" onclick="closeModal('notifModal')">Save</button>
+  </div>
+</div>
+<div class="modal-overlay" id="qualityModal" onclick="closeModalBg(this)">
+  <div class="modal-sheet" onclick="event.stopPropagation()">
+    <div class="modal-handle"></div>
+    <div class="modal-title">⚙️ Quality</div>
+    <div class="drawer-item" style="border:1px solid var(--border);border-radius:10px;margin-bottom:8px" onclick="setQuality('Auto')">🔄 Auto<span class="d-arrow" id="q-Auto">✓</span></div>
+    <div class="drawer-item" style="border:1px solid var(--border);border-radius:10px;margin-bottom:8px" onclick="setQuality('1080p')">📺 1080p<span class="d-arrow" id="q-1080p"></span></div>
+    <div class="drawer-item" style="border:1px solid var(--border);border-radius:10px;margin-bottom:8px" onclick="setQuality('720p')">🖥️ 720p<span class="d-arrow" id="q-720p"></span></div>
+    <div class="drawer-item" style="border:1px solid var(--border);border-radius:10px" onclick="setQuality('480p')">📱 480p<span class="d-arrow" id="q-480p"></span></div>
+    <button class="modal-close-btn" onclick="closeModal('qualityModal')">Done</button>
+  </div>
+</div>
+<div class="modal-overlay" id="exitModal" onclick="closeModalBg(this)">
+  <div class="modal-sheet" onclick="event.stopPropagation()">
+    <div class="modal-handle"></div>
+    <div class="modal-title">🚪 Exit App?</div>
+    <div style="display:flex;gap:10px;margin-top:8px">
+      <button onclick="closeModal('exitModal')" style="flex:1;padding:13px;border-radius:var(--radius);background:var(--bg3);border:1px solid var(--border);color:var(--text);font-size:14px;font-weight:700;cursor:pointer">Cancel</button>
+      <button onclick="window.close()" style="flex:1;padding:13px;border-radius:var(--radius);background:var(--accent);border:none;color:#fff;font-size:14px;font-weight:700;cursor:pointer">Exit</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<!-- FIREBASE -->
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-app.js";
+import { getDatabase, ref, onValue } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-database.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyDUoNbcU9JTNOL1Dve9OVX-7-u9nYOvEV8",
+  authDomain: "ten-sports-hd-4c704.firebaseapp.com",
+  databaseURL: "https://ten-sports-hd-4c704-default-rtdb.firebaseio.com",
+  projectId: "ten-sports-hd-4c704",
+  storageBucket: "ten-sports-hd-4c704.firebasestorage.app",
+  messagingSenderId: "761660401105",
+  appId: "1:761660401105:web:1a3aaca2019ffcec9a6cf0",
+  measurementId: "G-MQ8N3B57SM"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getDatabase(app);
+
+onValue(ref(db, '/'), (snapshot) => {
+  const data = snapshot.val() || {};
+  window.firebaseData = data;
+
+  // Ticker
+  if (data.ticker) document.getElementById('tickerText').textContent = data.ticker;
+
+  // Settings
+  if (data.settings) {
+    if (data.settings.showAds === false) {
+      ['adTop','adMid'].forEach(id => {
+        const el = document.getElementById(id);
+        if(el) el.style.display = 'none';
+      });
+    }
   }
-  .ad-label { background:var(--gold); color:#000; font-size:9px; font-weight:800; padding:2px 5px; border-radius:4px; }
 
-  /* ===== LIVE TICKER ===== */
-  .ticker-wrap {
-    background:var(--accent); padding:6px 0; overflow:hidden;
-    display:flex; align-items:center;
+  // Build main buttons from Firebase nodes
+  buildMainButtons(data);
+});
+
+function buildMainButtons(data) {
+  // Each top-level key except settings/ticker/events = a category
+  const skip = ['settings','ticker','events','notifications'];
+  const categories = Object.keys(data).filter(k => !skip.includes(k));
+
+  if (!categories.length) {
+    document.getElementById('mainGrid').innerHTML = '<div style="color:var(--text2);font-size:12px;padding:20px;text-align:center;grid-column:1/-1">No categories in Firebase</div>';
+    return;
   }
-  .ticker-label { background:#c1121f; color:#fff; font-size:10px; font-weight:800; padding:2px 10px; white-space:nowrap; letter-spacing:1px; }
-  .ticker-text { white-space:nowrap; animation:ticker 20s linear infinite; font-size:11px; font-weight:600; color:#fff; padding-left:20px; }
-  @keyframes ticker { 0%{transform:translateX(100vw)} 100%{transform:translateX(-100%)} }
 
-  /* ===== MAIN NAV TABS ===== */
-  .main-nav {
-    display:flex; gap:6px; padding:12px 16px 0;
-    overflow-x:auto; scrollbar-width:none;
+  const icons = {
+    cricket:'🏏', football:'⚽', tennis:'🎾', kabaddi:'🤼',
+    hockey:'🏑', boxing:'🥊', motorsport:'🏎️', basketball:'🏀',
+    news:'📺', live:'🔴', sports:'🏆', psl:'🏏', ipl:'🏏',
+    default:'📺'
+  };
+
+  const grid = document.getElementById('mainGrid');
+  grid.innerHTML = categories.map(cat => {
+    const channels = data[cat] ? Object.values(data[cat]) : [];
+    const hasLive = channels.some(c => c.isLive);
+    const icon = icons[cat.toLowerCase()] || icons.default;
+    const count = channels.length;
+    return `<div class="main-btn" onclick="openCategory('${cat}')">
+      ${hasLive ? '<div class="live-dot"></div>' : ''}
+      <div class="btn-icon">${icon}</div>
+      <div class="btn-label">${cat}</div>
+      <div class="sub-count">${count} channels</div>
+    </div>`;
+  }).join('');
+
+  // Store globally
+  window.fbCategories = data;
+}
+
+window.openCategory = function(cat) {
+  const data = window.fbCategories || {};
+  const channels = data[cat] ? Object.values(data[cat]) : [];
+  const panel = document.getElementById('subPanel');
+  const title = document.getElementById('subPanelTitle');
+  const btns = document.getElementById('subButtons');
+
+  // Toggle close if same
+  if (panel.dataset.open === cat && panel.classList.contains('open')) {
+    panel.classList.remove('open');
+    panel.dataset.open = '';
+    return;
   }
-  .main-nav::-webkit-scrollbar { display:none; }
-  .nav-tab {
-    flex-shrink:0; padding:8px 16px; border-radius:20px;
-    background:var(--bg3); border:1px solid var(--border);
-    font-size:12px; font-weight:600; color:var(--text2);
-    cursor:pointer; transition:all 0.2s; white-space:nowrap;
+
+  title.innerHTML = `📺 ${cat} <span style="font-size:10px;color:var(--accent)">${channels.length} channels</span>`;
+
+  if (!channels.length) {
+    btns.innerHTML = '<div class="no-data">No channels added yet</div>';
+  } else {
+    btns.innerHTML = channels.map(ch => `
+      <div class="sub-btn" onclick="playStream('${ch.url||''}','${ch.name||''}','${ch.quality||'HD'}')">
+        <span class="sub-btn-icon">${ch.icon||'📺'}</span>
+        <div class="sub-btn-info">
+          <div class="sub-btn-name">${ch.name||''}</div>
+          <div class="sub-btn-desc">${ch.description||''}</div>
+        </div>
+        ${ch.isLive ? '<span class="sub-live">LIVE</span>' : ''}
+        ${ch.quality ? `<span class="sub-hd">${ch.quality}</span>` : ''}
+      </div>
+    `).join('');
   }
-  .nav-tab.active { background:var(--accent); border-color:var(--accent); color:#fff; box-shadow:0 0 12px rgba(230,57,70,0.4); }
 
-  /* ===== CONTENT ===== */
-  .content { padding:12px 16px; }
+  panel.classList.add('open');
+  panel.dataset.open = cat;
+  panel.scrollIntoView({behavior:'smooth', block:'nearest'});
 
-  /* ===== SECTION HEADER ===== */
-  .sec-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:10px; margin-top:14px; }
-  .sec-title { font-size:15px; font-weight:700; display:flex; align-items:center; gap:8px; }
-  .sec-title::before { content:''; width:3px; height:16px; background:var(--accent); border-radius:2px; display:block; }
-  .sec-see-all { font-size:11px; color:var(--accent); font-weight:600; cursor:pointer; }
+  // Interstitial every 3 clicks
+  window.clickCount = (window.clickCount || 0) + 1;
+  if (window.clickCount % 3 === 0) showInterstitial();
+};
+</script>
 
-  /* ===== MAIN BUTTONS GRID (10 buttons, 2 rows: 3+3+2+2) ===== */
-  .main-grid {
-    display:grid;
+<script>
+// ===== SPLASH =====
+let splashSec = 5;
+function startSplash() {
+  const timer = setInterval(() => {
+    splashSec--;
+    const el = document.getElementById('splashTimer');
+    if(el) el.textContent = `Closes in ${splashSec}s`;
+    if (splashSec <= 0) { clearInterval(timer); closeSplash(); }
+  }, 1000);
+}
+function closeSplash() {
+  const s = document.getElementById('splash');
+  s.style.opacity = '0';
+  s.style.transition = 'opacity 0.4s';
+  setTimeout(() => s.style.display = 'none', 400);
+}
+window.addEventListener('load', startSplash);
+
+// ===== PLAYER =====
+let hlsInstance = null;
+let clickCount = 0;
+
+function playStream(url, name, quality) {
+  if (!url || url === 'undefined' || url === '') { showToast('⚠️ Stream not available'); return; }
+  const modal = document.getElementById('playerModal');
+  const video = document.getElementById('videoEl');
+  document.getElementById('playerTitle').textContent = name || 'Live Stream';
+  document.getElementById('playerQuality').textContent = quality || 'HD';
+  document.getElementById('playerChName').textContent = name || '';
+  document.getElementById('loadingOverlay').classList.remove('hidden');
+  document.getElementById('playerAdBar').style.display = 'flex';
+  modal.classList.add('open');
+
+  if (hlsInstance) { hlsInstance.destroy(); hlsInstance = null; }
+  video.src = '';
+
+  video.oncanplay = () => document.getElementById('loadingOverlay').classList.add('hidden');
+  video.onerror = () => { document.getElementById('loadingOverlay').classList.add('hidden'); showToast('⚠️ Stream error'); };
+
+  const u = url.toLowerCase().split('?')[0];
+  if (u.includes('.m3u8') || u.includes('m3u8') || u.includes('hls')) {
+    if (video.canPlayType('application/vnd.apple.mpegurl')) {
+      video.src = url; video.play().catch(()=>{});
+    } else { loadHls(url, video); }
+  } else {
+    video.src = url; video.play().catch(()=>{});
+  }
+
+  setTimeout(() => { document.getElementById('playerAdBar').style.display = 'none'; }, 12000);
+}
+
+function loadHls(url, video) {
+  if (window.Hls) { startHls(url, video); return; }
+  const s = document.createElement('script');
+  s.src = 'https://cdnjs.cloudflare.com/ajax/libs/hls.js/1.5.7/hls.min.js';
+  s.onload = () => startHls(url, video);
+  document.head.appendChild(s);
+}
+
+function startHls(url, video) {
+  if (!Hls.isSupported()) { video.src = url; video.play().catch(()=>{}); return; }
+  hlsInstance = new Hls({enableWorker:false, lowLatencyMode:true});
+  hlsInstance.loadSource(url);
+  hlsInstance.attachMedia(video);
+  hlsInstance.on(Hls.Events.MANIFEST_PARSED, () => { video.play().catch(()=>{}); });
+  hlsInstance.on(Hls.Events.ERROR, (e,d) => { if(d.fatal) showToast('Stream error'); });
+}
+
+function closePlayer() {
+  const video = document.getElementById('videoEl');
+  video.pause(); video.src = '';
+  if (hlsInstance) { hlsInstance.destroy(); hlsInstance = null; }
+  document.getElementById('playerModal').classList.remove('open');
+}
+
+function togglePlay() {
+  const v = document.getElementById('videoEl');
+  const btn = document.getElementById('playPauseBtn');
+  if (v.paused) { v.play(); btn.textContent = '⏸'; }
+  else { v.pause(); btn.textContent = '▶'; }
+}
+
+function toggleFullscreen() {
+  const el = document.getElementById('playerModal');
+  if (!document.fullscreenElement) {
+    el.requestFullscreen && el.requestFullscreen();
+    screen.orientation && screen.orientation.lock('landscape').catch(()=>{});
+  } else {
+    document.exitFullscreen && document.exitFullscreen();
+  }
+}
+
+// ===== INTERSTITIAL =====
+function showInterstitial() {
+  const ad = document.getElementById('interstitialAd');
+  const btn = document.getElementById('interClose');
+  const timer = document.getElementById('interTimer');
+  ad.classList.add('open');
+  btn.disabled = true; btn.style.opacity = '0.5'; btn.textContent = 'Wait 5s...';
+  let s = 5;
+  const t = setInterval(() => {
+    s--;
+    timer.textContent = `Please wait ${s} seconds...`;
+    if (s <= 0) {
+      clearInterval(t);
+      btn.disabled = false; btn.style.opacity = '1'; btn.textContent = 'Continue ›';
+    }
+  }, 1000);
+}
+function closeInterstitial() {
+  document.getElementById('interstitialAd').classList.remove('open');
+}
+
+// ===== SEARCH =====
+function openSearch() {
+  document.getElementById('searchBarWrap').style.display = 'block';
+  document.getElementById('searchInput').focus();
+}
+function closeSearch() {
+  document.getElementById('searchBarWrap').style.display = 'none';
+  document.getElementById('searchInput').value = '';
+}
+function filterSearch() {
+  const q = document.getElementById('searchInput').value.toLowerCase().trim();
+  if (!q || !window.fbCategories) return;
+  const data = window.fbCategories;
+  let results = [];
+  Object.keys(data).forEach(cat => {
+    if (['settings','ticker','events','notifications'].includes(cat)) return;
+    const chs = Object.values(data[cat] || {});
+    chs.forEach(ch => {
+      if ((ch.name||'').toLowerCase().includes(q) || (ch.description||'').toLowerCase().includes(q)) {
+        results.push({...ch, _cat: cat});
+      }
+    });
+  });
+  const panel = document.getElementById('subPanel');
+  const btns = document.getElementById('subButtons');
+  document.getElementById('subPanelTitle').innerHTML = `🔍 Search: "${q}"`;
+  btns.innerHTML = results.length ? results.map(ch => `
+    <div class="sub-btn" onclick="playStream('${ch.url||''}','${ch.name||''}','${ch.quality||'HD'}')">
+      <span class="sub-btn-icon">${ch.icon||'📺'}</span>
+      <div class="sub-btn-info">
+        <div class="sub-btn-name">${ch.name||''}</div>
+        <div class="sub-btn-desc">${ch._cat}</div>
+      </div>
+      ${ch.isLive ? '<span class="sub-live">LIVE</span>' : ''}
+    </div>
+  `).join('') : '<div class="no-data">No results found</div>';
+  panel.classList.add('open');
+  panel.dataset.open = 'search';
+}
+
+// ===== DRAWER =====
+function openDrawer() { document.getElementById('drawer').classList.add('open'); document.getElementById('drawerOverlay').classList.add('open'); }
+function closeDrawer() { document.getElementById('drawer').classList.remove('open'); document.getElementById('drawerOverlay').classList.remove('open'); }
+
+// ===== MODALS =====
+function openModal(id) { closeDrawer(); document.getElementById(id).classList.add('open'); }
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+function closeModalBg(el) { el.classList.remove('open'); }
+
+// ===== NAV =====
+function setBottomNav(id) {
+  document.querySelectorAll('.bnav-item').forEach(b => b.classList.remove('active'));
+  const b = document.getElementById('bn-'+id);
+  if(b) b.classList.add('active');
+}
+
+// ===== QUALITY =====
+function setQuality(q) {
+  document.querySelectorAll('[id^="q-"]').forEach(el => el.textContent = '');
+  const el = document.getElementById('q-'+q);
+  if(el) el.textContent = '✓';
+  showToast('Quality: '+q);
+}
+
+// ===== SHARE =====
+function shareApp() {
+  closeDrawer();
+  if (navigator.share) { navigator.share({title:'Ten Sports HD', text:'Watch Live Sports HD!', url:window.location.href}); }
+  else { navigator.clipboard.writeText(window.location.href).then(()=>showToast('📋 Link copied!')); }
+}
+function rateApp() { closeDrawer(); showToast('⭐ Opening store...'); }
+function exitApp() { closeDrawer(); openModal('exitModal'); }
+
+// ===== TOAST =====
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+// ===== BACK BUTTON =====
+document.addEventListener('backbutton', e => {
+  e.preventDefault();
+  if (document.getElementById('playerModal').classList.contains('open')) { closePlayer(); return; }
+  if (document.getElementById('interstitialAd').classList.contains('open')) { return; }
+  if (document.getElementById('drawer').classList.contains('open')) { closeDrawer(); return; }
+  openModal('exitModal');
+}, false);
+
+document.getElementById('playerModal').addEventListener('touchmove', e => e.preventDefault(), {passive:false});
+</script>
+</body>
+</html>
     grid-template-columns:repeat(3,1fr);
     gap:10px;
     margin-bottom:10px;
